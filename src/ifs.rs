@@ -8,6 +8,7 @@ use crate::image::*;
 
 
 /// Iterated function system
+#[derive(Clone)]
 pub struct IFS {
     /// transforms used in the iterated function system
     pub transforms: Vec<Transform>,

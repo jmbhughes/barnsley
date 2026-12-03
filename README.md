@@ -38,6 +38,16 @@ It can be used to recreate an image at a later date.
 2. Using Rust, run `barnsley evaluate examples/example7.json`
 3. Look at the example7.png file to see the result. Note how it matches the one in the examples directory!
 
+### Make a movie
+You can morph one config into another and save the result as an animated GIF.
+Both configs need the same number and types of transforms, in the same order.
+The image and evaluation settings come from the start config.
+
+1. Install with `cargo install barnsley`.
+2. Make two configs, for example by copying `examples/example7.json` and changing some numbers in the copy.
+3. Run `barnsley animate start.json end.json --frames 60 --fps 20 --output movie.gif`.
+
+In Rust, `AnimationSequence::ifs_at_step` gives the in-between IFS for any frame, and `animation::encode_gif` turns frames into GIF bytes.
 
 ## Implemented transforms
 - LinearTransform

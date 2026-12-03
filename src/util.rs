@@ -12,7 +12,7 @@ pub fn lerp_f32(a: f32, b: f32, pct: f32) -> f32 {
 
 /// lerp between two complex
 pub fn lerp_complex32(a: Complex32, b: Complex32, pct: f32) -> Complex32 {
-    Complex32::new(lerp_f32(a.re, b.re, pct), lerp_f32(a.re, b.re, pct))
+    Complex32::new(lerp_f32(a.re, b.re, pct), lerp_f32(a.im, b.im, pct))
 }
 
 /// lerp between two colors

@@ -84,6 +84,11 @@ impl Image {
         self.get_gamma_corrected_pixels(iterations)
             .map(|v| ((v * 255.0 + 0.5) as u8).max(0).min(255))
     }
+
+    /// Convert to an 8-bit RGB image, scaled the same way as [`Image::save`].
+    pub fn to_rgb_image(&self, iterations: usize) -> RgbImage {
+        array_to_image(self.to_u8(iterations))
+    }
 }
 
 fn array_to_image(arr: Array3<u8>) -> RgbImage {
